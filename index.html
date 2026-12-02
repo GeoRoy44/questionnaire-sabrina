@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire · Fiche auteur Sabrina Dos Santos</title>
+<meta name="description" content="Dix exemples de textes à noter et à commenter, pour valider la voix éditoriale de Sabrina Dos Santos.">
+<meta name="theme-color" content="#1E2424">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Questionnaire · Fiche auteur Sabrina Dos Santos">
+<meta property="og:description" content="Dix exemples de textes à noter et à commenter, vingt minutes, sauvegarde dans le navigateur.">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E2424'/%3E%3Crect x='8' y='8' width='10' height='48' fill='%23EB5E55'/%3E%3Ctext x='26' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%23F1F3F3'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#cartes">Aller aux textes</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="brand-txt"><strong>Questionnaire</strong><span>Fiche auteur · Sabrina Dos Santos</span></span>
+  </div>
+  <div class="progress" aria-hidden="true">
+    <span class="bar"><i id="pbar"></i></span>
+    <span id="pnum">0 / 10</span>
+  </div>
+  <nav class="topnav">
+    <a href="#synthese">Synthèse</a>
+    <button type="button" id="btnPrint" class="ghost">Imprimer</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-in">
+      <p class="eyebrow">Validation éditoriale</p>
+      <h1>Dix textes à noter, une voix à confirmer.</h1>
+      <p class="lede">Notez chaque texte de 1 à 5, dites ce qui sonne juste et ce qu'il faut réécrire. Comptez vingt minutes. Vos réponses restent dans ce navigateur.</p>
+
+      <div class="scale">
+        <p class="scale-t">Comment noter</p>
+        <ol>
+          <li><b>1</b> Ça ne me ressemble pas du tout.</li>
+          <li><b>3</b> L'idée est là, la formulation non.</li>
+          <li><b>5</b> Je pourrais l'écrire tel quel.</li>
+        </ol>
+      </div>
+
+      <div class="fields">
+        <label class="field"><span>Votre nom</span><input type="text" id="nom" autocomplete="name" placeholder="Sabrina Dos Santos"></label>
+        <label class="field"><span>Date</span><input type="date" id="date"></label>
+      </div>
+
+      <p class="hero-note">Sauvegarde automatique. Vous pouvez fermer la page et revenir plus tard.</p>
+    </div>
+    <div class="hero-side" aria-hidden="true">
+      <div class="ticket">
+        <span class="tk-n">10</span>
+        <span class="tk-l">textes</span>
+        <span class="tk-n">6</span>
+        <span class="tk-l">critères</span>
+        <span class="tk-n">20</span>
+        <span class="tk-l">minutes</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="rail" aria-label="Sommaire des textes">
+    <div class="rail-in" id="dots"></div>
+  </nav>
+
+  <section id="cartes" class="cards" aria-label="Les dix textes à noter"></section>
+
+  <section id="synthese" class="synth">
+    <div class="synth-head">
+      <p class="eyebrow dark">Synthèse</p>
+      <h2>Vos réponses, en un seul bloc.</h2>
+      <p class="lede-d">Le tableau se remplit au fil de vos notes. Les boutons en bas produisent un récapitulatif à copier ou à télécharger.</p>
+    </div>
+
+    <div class="synth-grid">
+      <div class="panel table-panel">
+        <table class="recap" id="recap">
+          <thead><tr><th>Texte</th><th class="c">Note</th><th class="c">Verdict</th><th class="c">Voir</th></tr></thead>
+          <tbody id="recap-body"></tbody>
+        </table>
+        <div class="recap-foot">
+          <div><span class="k">Moyenne générale</span><span class="v" id="moy">—</span></div>
+          <div><span class="k">À garder</span><span class="v" id="cnt-keep">0</span></div>
+          <div><span class="k">À retravailler</span><span class="v" id="cnt-redo">0</span></div>
+        </div>
+      </div>
+
+      <div class="panel q-panel">
+        <label class="q"><span>1. Quel texte vous ressemble le plus, et pourquoi ?</span><textarea rows="3" data-q="q1"></textarea></label>
+        <label class="q"><span>2. Quelle phrase ne sortirait jamais de votre bouche ?</span><textarea rows="3" data-q="q2"></textarea></label>
+        <label class="q"><span>3. Quel mot ou quelle tournure vous agace, même quand il est bien utilisé ?</span><textarea rows="3" data-q="q3"></textarea></label>
+        <label class="q"><span>4. Un exemple, un chantier ou une anecdote à ajouter ?</span><textarea rows="3" data-q="q4"></textarea></label>
+        <label class="q libre"><span>Autre chose, une phrase à garder telle quelle, une idée de post ?</span><textarea rows="5" data-q="libre"></textarea></label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="btnCopy">Copier le récapitulatif</button>
+      <button type="button" class="btn" id="btnTxt">Télécharger en .txt</button>
+      <button type="button" class="btn" id="btnJson">Sauvegarder mes réponses (.json)</button>
+      <button type="button" class="btn danger" id="btnReset">Réinitialiser</button>
+      <span class="save" id="saveState">Sauvegardé</span>
+    </div>
+    <p class="privacy">Aucune donnée ne part sur un serveur. Tout reste dans ce navigateur, sur cet appareil.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Questionnaire bâti sur la fiche auteur de Sabrina Dos Santos. Les textes complets figurent dans la fiche, partie 5.</p>
+    <p class="foot-m">Version web, à remplir à l'écran ou à imprimer.</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
