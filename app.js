@@ -40,7 +40,6 @@ const CRIT = [
   "L'accroche, elle me donne envie",
   "Le rythme, je ne décroche pas",
   "Le vocabulaire, c'est le mien",
-  "Les preuves, je peux les citer",
   "La clôture, je l'aurais écrite comme ça"
 ];
 
@@ -52,7 +51,7 @@ const store = (() => {
 
 function blank() {
   const s = { nom: "", date: "", q: {}, libre: "", items: {} };
-  DATA.forEach(d => { s.items[d.num] = { crit: [0,0,0,0,0,0], note: 0, verdict: "", juste: "", corriger: "" }; });
+  DATA.forEach(d => { s.items[d.num] = { crit: new Array(CRIT.length).fill(0), note: 0, verdict: "", juste: "", corriger: "" }; });
   return s;
 }
 
@@ -65,8 +64,8 @@ function load() {
     s.items = Object.assign(blank().items, s.items || {});
     DATA.forEach(d => {
       const it = s.items[d.num] || {};
-      s.items[d.num] = Object.assign({ crit: [0,0,0,0,0,0], note: 0, verdict: "", juste: "", corriger: "" }, it);
-      if (!Array.isArray(s.items[d.num].crit) || s.items[d.num].crit.length !== 6) s.items[d.num].crit = [0,0,0,0,0,0];
+      s.items[d.num] = Object.assign({ crit: new Array(CRIT.length).fill(0), note: 0, verdict: "", juste: "", corriger: "" }, it);
+      if (!Array.isArray(s.items[d.num].crit) || s.items[d.num].crit.length !== CRIT.length) s.items[d.num].crit = new Array(CRIT.length).fill(0);
     });
     return s;
   } catch (e) { return blank(); }
@@ -188,8 +187,8 @@ function cardOf(node) { return node.closest(".card"); }
 function average(num) {
   const it = state.items[num];
   const vals = it.crit.filter(v => v > 0);
-  if (vals.length < 6) return null;
-  return vals.reduce((a, b) => a + b, 0) / 6;
+  if (vals.length < CRIT.length) return null;
+  return vals.reduce((a, b) => a + b, 0) / CRIT.length;
 }
 
 function refresh() {
