@@ -34,12 +34,12 @@ const DATA = [
 ];
 
 const CRIT = [
-  "La voix, on dirait elle",
-  "L'accroche, elle donne envie",
-  "Le rythme et la cadence",
-  "Le vocabulaire du métier",
-  "Les preuves, les faits",
-  "La clôture, la dernière phrase"
+  "La voix, on dirait moi",
+  "L'accroche, elle me donne envie",
+  "Le rythme, je ne décroche pas",
+  "Le vocabulaire, c'est le mien",
+  "Les preuves, je peux les citer",
+  "La clôture, je l'aurais écrite comme ça"
 ];
 
 const KEY = "sabrina-questionnaire-v1";
@@ -133,8 +133,8 @@ function cardHTML(d) {
           </span>
           <button type="button" class="mini" data-avg hidden></button>
         </div>
-        <label class="com"><span>Ce qui sonne juste</span><textarea rows="2" data-com="juste"></textarea></label>
-        <label class="com"><span>À corriger, à réécrire</span><textarea rows="2" data-com="corriger"></textarea></label>
+        <label class="com"><span>Ce qui sonne juste pour moi</span><textarea rows="2" data-com="juste"></textarea></label>
+        <label class="com"><span>Ce que je réécrirais</span><textarea rows="2" data-com="corriger"></textarea></label>
       </div>
     </div>
   </article>`;
@@ -147,8 +147,8 @@ function build() {
   el("#recap-body").innerHTML = DATA.map(d => `
     <tr id="r-${d.num.replace('.','-')}">
       <td><span class="rn">${d.num}</span> ${esc(d.titre)}</td>
-      <td class="c note" data-cell-note>—</td>
-      <td class="c" data-cell-v><span class="tag none">—</span></td>
+      <td class="c note" data-cell-note>–</td>
+      <td class="c" data-cell-v><span class="tag none">–</span></td>
       <td class="c"><a class="see" href="#t-${d.num.replace('.','-')}" aria-label="Revenir au texte ${d.num}">↑</a></td>
     </tr>`).join("");
 }
@@ -218,11 +218,11 @@ function refresh() {
 
     const row = el("#r-" + d.num.replace(".", "-"));
     if (row) {
-      row.querySelector("[data-cell-note]").textContent = rated ? it.note + " / 5" : "—";
+      row.querySelector("[data-cell-note]").textContent = rated ? it.note + " / 5" : "–";
       const v = row.querySelector("[data-cell-v]");
       if (it.verdict === "keep") v.innerHTML = '<span class="tag keep">À garder</span>';
       else if (it.verdict === "redo") v.innerHTML = '<span class="tag redo">À revoir</span>';
-      else v.innerHTML = '<span class="tag none">—</span>';
+      else v.innerHTML = '<span class="tag none">–</span>';
     }
 
     if (rated) { sum += it.note; n++; }
@@ -232,7 +232,7 @@ function refresh() {
 
   el("#pbar").style.width = (done / DATA.length * 100) + "%";
   el("#pnum").textContent = done + " / " + DATA.length;
-  el("#moy").textContent = n ? nf((sum / n).toFixed(1)) + " / 5" : "—";
+  el("#moy").textContent = n ? nf((sum / n).toFixed(1)) + " / 5" : "–";
   el("#cnt-keep").textContent = keep;
   el("#cnt-redo").textContent = redo;
   save();
@@ -301,24 +301,25 @@ function recapText() {
   lines.push("QUESTIONNAIRE · FICHE AUTEUR SABRINA DOS SANTOS");
   const who = state.nom || "Sabrina Dos Santos";
   const when = state.date ? new Date(state.date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
-  lines.push(who + (when ? " — " + when : ""));
+  lines.push(who + (when ? " · " + when : ""));
   lines.push("");
 
   DATA.forEach(d => {
     const it = state.items[d.num];
     lines.push(d.num + " " + d.titre + " (" + d.mots + " mots)");
-    lines.push("Note : " + (it.note || "—") + " / 5" + (it.verdict === "keep" ? " — à garder" : it.verdict === "redo" ? " — à retravailler" : ""));
-    const c = it.crit.map((v, i) => CRIT[i].split(",")[0].toLowerCase() + " " + (v || "—")).join(" · ");
+    lines.push("Note : " + (it.note || "non noté") + (it.note ? " / 5" : "") + (it.verdict === "keep" ? " · à garder" : it.verdict === "redo" ? " · à retravailler" : ""));
+    const filled = it.crit.map((v, i) => [CRIT[i].split(",")[0].toLowerCase(), v]).filter(x => x[1] > 0);
+    const c = filled.length ? filled.map(x => x[0] + " " + x[1]).join(" · ") : "aucun critère noté";
     lines.push("Critères : " + c);
-    if (it.juste.trim()) lines.push("Ce qui sonne juste : " + it.juste.trim());
-    if (it.corriger.trim()) lines.push("À corriger : " + it.corriger.trim());
+    if (it.juste.trim()) lines.push("Ce qui sonne juste pour moi : " + it.juste.trim());
+    if (it.corriger.trim()) lines.push("Ce que je réécrirais : " + it.corriger.trim());
     lines.push("");
   });
 
   const rated = DATA.filter(d => state.items[d.num].note > 0);
   if (rated.length) {
     const moy = rated.reduce((a, d) => a + state.items[d.num].note, 0) / rated.length;
-    lines.push("Moyenne générale : " + nf(moy.toFixed(1)) + " / 5 sur " + rated.length + " textes");
+    lines.push("Moyenne générale : " + nf(moy.toFixed(1)) + " / 5 sur " + rated.length + (rated.length > 1 ? " textes" : " texte"));
   }
   const keep = DATA.filter(d => state.items[d.num].verdict === "keep").map(d => d.num);
   const redo = DATA.filter(d => state.items[d.num].verdict === "redo").map(d => d.num);
@@ -327,10 +328,10 @@ function recapText() {
   lines.push("");
 
   const qs = [
-    "Quel texte vous ressemble le plus, et pourquoi ?",
-    "Quelle phrase ne sortirait jamais de votre bouche ?",
-    "Quel mot ou quelle tournure vous agace, même quand il est bien utilisé ?",
-    "Un exemple, un chantier ou une anecdote à ajouter ?"
+    "Quel texte me ressemble le plus, et pourquoi ?",
+    "Quelle phrase ne sortirait jamais de ma bouche ?",
+    "Quel mot ou quelle tournure m'agace, même quand il est bien utilisé ?",
+    "Un exemple, un chantier ou une anecdote que je pourrais ajouter ?"
   ];
   let hasQ = false;
   qs.forEach((q, i) => {
