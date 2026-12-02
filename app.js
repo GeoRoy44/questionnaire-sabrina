@@ -33,6 +33,8 @@ const DATA = [
     fin: "Après, il reste une question de rythme... Un site se construit, puis il vit. On en parle ?" }
 ];
 
+DATA.forEach((d, i) => { d.n = i + 1; });
+
 const CRIT = [
   "La voix, on dirait moi",
   "L'accroche, elle me donne envie",
@@ -99,9 +101,9 @@ function cardHTML(d) {
     </div>`).join("");
 
   return `
-  <article class="card" id="t-${d.num.replace('.','-')}" data-num="${d.num}">
+  <article class="card" id="t-${d.n}" data-num="${d.num}">
     <header class="card-h">
-      <span class="badge">${d.num}</span>
+      <span class="badge">${d.n}</span>
       <h3>${esc(d.titre)}</h3>
       <span class="mots">${d.mots} mots</span>
       <span class="dot-state" data-state aria-hidden="true"></span>
@@ -116,7 +118,7 @@ function cardHTML(d) {
           <span class="lab">Clôture</span>
           <q>${esc(d.fin)}</q>
         </div>
-        <p class="ref">Texte complet : fiche auteur, partie ${d.num}.</p>
+        <p class="ref">Texte complet : fiche auteur, partie 5.</p>
         <div class="verdict" role="group" aria-label="Verdict pour ${esc(d.titre)}">
           <button type="button" class="pill" data-verdict="keep">À garder</button>
           <button type="button" class="pill" data-verdict="redo">À retravailler</button>
@@ -143,13 +145,13 @@ function cardHTML(d) {
 function build() {
   el("#cartes").innerHTML = DATA.map(cardHTML).join("");
   el("#dots").innerHTML = DATA.map(d => `
-    <a href="#t-${d.num.replace('.','-')}" class="chip" data-chip="${d.num}"><b>${d.num}</b><i></i></a>`).join("");
+    <a href="#t-${d.n}" class="chip" data-chip="${d.num}"><b>${d.n}</b><i></i></a>`).join("");
   el("#recap-body").innerHTML = DATA.map(d => `
-    <tr id="r-${d.num.replace('.','-')}">
-      <td><span class="rn">${d.num}</span> ${esc(d.titre)}</td>
+    <tr id="r-${d.n}">
+      <td><span class="rn">${d.n}</span> ${esc(d.titre)}</td>
       <td class="c note" data-cell-note>–</td>
       <td class="c" data-cell-v><span class="tag none">–</span></td>
-      <td class="c"><a class="see" href="#t-${d.num.replace('.','-')}" aria-label="Revenir au texte ${d.num}">↑</a></td>
+      <td class="c"><a class="see" href="#t-${d.n}" aria-label="Revenir au texte ${d.n}">↑</a></td>
     </tr>`).join("");
 }
 
@@ -160,7 +162,7 @@ function hydrate() {
   el("#date").value = state.date || "";
   DATA.forEach(d => {
     const it = state.items[d.num];
-    const card = el("#t-" + d.num.replace(".", "-"));
+    const card = el("#t-" + d.n);
     it.crit.forEach((v, i) => {
       if (v) {
         const r = card.querySelector(`input[name="c-${d.num}-${i}"][value="${v}"]`);
@@ -195,7 +197,7 @@ function refresh() {
 
   DATA.forEach(d => {
     const it = state.items[d.num];
-    const card = el("#t-" + d.num.replace(".", "-"));
+    const card = el("#t-" + d.n);
     const avg = average(d.num);
     const mini = card.querySelector("[data-avg]");
     if (avg !== null) {
@@ -216,7 +218,7 @@ function refresh() {
     const chip = el(`[data-chip="${d.num}"]`, document);
     if (chip) { chip.classList.toggle("done", rated); chip.classList.toggle("keep", it.verdict === "keep"); chip.classList.toggle("redo", it.verdict === "redo"); }
 
-    const row = el("#r-" + d.num.replace(".", "-"));
+    const row = el("#r-" + d.n);
     if (row) {
       row.querySelector("[data-cell-note]").textContent = rated ? it.note + " / 5" : "–";
       const v = row.querySelector("[data-cell-v]");
@@ -306,7 +308,7 @@ function recapText() {
 
   DATA.forEach(d => {
     const it = state.items[d.num];
-    lines.push(d.num + " " + d.titre + " (" + d.mots + " mots)");
+    lines.push(d.n + " " + d.titre + " (" + d.mots + " mots)");
     lines.push("Note : " + (it.note || "non noté") + (it.note ? " / 5" : "") + (it.verdict === "keep" ? " · à garder" : it.verdict === "redo" ? " · à retravailler" : ""));
     const filled = it.crit.map((v, i) => [CRIT[i].split(",")[0].toLowerCase(), v]).filter(x => x[1] > 0);
     const c = filled.length ? filled.map(x => x[0] + " " + x[1]).join(" · ") : "aucun critère noté";
@@ -321,8 +323,8 @@ function recapText() {
     const moy = rated.reduce((a, d) => a + state.items[d.num].note, 0) / rated.length;
     lines.push("Moyenne générale : " + nf(moy.toFixed(1)) + " / 5 sur " + rated.length + (rated.length > 1 ? " textes" : " texte"));
   }
-  const keep = DATA.filter(d => state.items[d.num].verdict === "keep").map(d => d.num);
-  const redo = DATA.filter(d => state.items[d.num].verdict === "redo").map(d => d.num);
+  const keep = DATA.filter(d => state.items[d.num].verdict === "keep").map(d => d.n);
+  const redo = DATA.filter(d => state.items[d.num].verdict === "redo").map(d => d.n);
   if (keep.length) lines.push("À garder : " + keep.join(", "));
   if (redo.length) lines.push("À retravailler : " + redo.join(", "));
   lines.push("");

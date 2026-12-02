@@ -95,6 +95,16 @@ button{font-family:inherit}
 .field input:focus{outline:none; border-bottom-color:var(--red)}
 .field input[type=date]{color-scheme:dark}
 
+.hero-fiche{margin-top:22px; display:flex; flex-wrap:wrap; align-items:center; gap:12px}
+.fiche-link{
+  display:inline-flex; align-items:center; gap:9px;
+  border:1px solid rgba(241,243,243,.28); color:var(--paper); text-decoration:none;
+  padding:11px 16px; font-size:13.5px; transition:border-color .15s, background .15s;
+}
+.fiche-link:hover{border-color:var(--red); background:rgba(235,94,85,.08)}
+.fiche-link span{color:var(--red); font-size:14px}
+.fiche-note{font-size:12px; color:#8f9a9a}
+
 .hero-note{margin-top:16px; font-size:12px; color:#8f9a9a}
 
 .ticket{
