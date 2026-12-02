@@ -71,7 +71,7 @@ button{font-family:inherit}
 .eyebrow.dark{color:var(--red)}
 .hero h1{
   font-size:clamp(30px,4.6vw,52px); line-height:1.03; font-weight:600;
-  color:var(--paper); max-width:14ch;
+  color:var(--paper); max-width:22ch;
 }
 .lede{margin-top:18px; max-width:52ch; color:#c8d0d0; font-size:clamp(15px,1.5vw,17px); line-height:1.55}
 
