@@ -1,16 +1,16 @@
 # Questionnaire · Fiche auteur Sabrina Dos Santos
 
-Version web du questionnaire papier. Dix exemples de textes à noter de 1 à 5, six critères par texte, un verdict, deux zones de commentaire, puis une synthèse automatique.
+Version web allégée (v2) du questionnaire. Neuf textes à noter de 1 à 5, un commentaire facultatif par texte, deux questions ouvertes, puis un récapitulatif à copier ou à télécharger.
 
 ## Contenu
 
 - `index.html` : structure et contenu statique de la page.
 - `style.css` : mise en page, responsive et feuille d'impression.
-- `app.js` : données des dix textes, état des réponses, récapitulatif.
+- `app.js` : données des neuf textes, état des réponses, récapitulatif.
 
 ## Fonctionnement
 
-Aucun serveur, aucune dépendance, aucun appel réseau en dehors des polices. Les réponses sont stockées dans le navigateur (`localStorage`) et ne quittent pas l'appareil. Trois sorties sont proposées : copie du récapitulatif, fichier texte, sauvegarde JSON. L'impression produit six pages A4, deux fiches par page.
+Aucun serveur, aucune dépendance, aucun appel réseau en dehors des polices. Les réponses sont stockées dans le navigateur (`localStorage`) et ne quittent pas l'appareil. Deux sorties : copie du récapitulatif et fichier texte.
 
 ## Mise en ligne
 

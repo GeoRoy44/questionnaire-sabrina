@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Questionnaire · Fiche auteur Sabrina Dos Santos</title>
-<meta name="description" content="Dix exemples de textes à noter et à commenter, pour valider la voix éditoriale de Sabrina Dos Santos.">
+<meta name="description" content="Neuf exemples de textes à noter, pour valider la voix éditoriale de Sabrina Dos Santos.">
 <meta name="theme-color" content="#1E2424">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Questionnaire · Fiche auteur Sabrina Dos Santos">
-<meta property="og:description" content="Dix exemples de textes à noter et à commenter, vingt minutes, sauvegarde dans le navigateur.">
+<meta property="og:description" content="Neuf exemples de textes à noter, une dizaine de minutes, sauvegarde dans le navigateur.">
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E2424'/%3E%3Crect x='8' y='8' width='10' height='48' fill='%23EB5E55'/%3E%3Ctext x='26' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%23F1F3F3'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,12 +27,8 @@
   </div>
   <div class="progress" aria-hidden="true">
     <span class="bar"><i id="pbar"></i></span>
-    <span id="pnum">0 / 10</span>
+    <span id="pnum">0 / 9</span>
   </div>
-  <nav class="topnav">
-    <a href="#synthese">Synthèse</a>
-    <button type="button" id="btnPrint" class="ghost">Imprimer</button>
-  </nav>
 </header>
 
 <main>
@@ -40,38 +36,32 @@
     <div class="hero-in">
       <p class="eyebrow">Questionnaire</p>
       <h1>Validation éditoriale</h1>
-      <p class="lede">Notez chaque texte de 1 à 5, dites ce qui sonne juste et ce que vous réécririez. Comptez vingt minutes. Vos réponses restent dans ce navigateur.</p>
+      <p class="lede">Pour chaque texte, donnez une note de 1 à 5 et, si vous le souhaitez, un commentaire. Comptez une dizaine de minutes.</p>
 
       <p class="hero-fiche">
-        <a class="fiche-link" href="https://drive.google.com/drive/u/0/folders/1dIxI_dJKqmukX5QA_j_ZXGgYCQVIEAo3" target="_blank" rel="noopener">
-          Ouvrir la fiche auteur complète <span aria-hidden="true">↗</span>
+        <a class="fiche-link" href="https://drive.google.com/file/d/1EF05cavZN3ffWC4yDi5GQCc2Apq2hYCZ/view?usp=drive_link" target="_blank" rel="noopener">
+          Ouvrir la fiche auteur <span aria-hidden="true">↗</span>
         </a>
-        <span class="fiche-note">Les textes entiers, les éléments de langage et les sources.</span>
+        <span class="fiche-note">Les textes complets, pages 4 à 12.</span>
       </p>
 
       <div class="scale">
         <p class="scale-t">Comment noter</p>
         <ol>
           <li><b>1</b> Ça ne me ressemble pas du tout.</li>
-          <li><b>3</b> L'idée est là, la formulation non.</li>
           <li><b>5</b> Je pourrais l'écrire tel quel.</li>
         </ol>
-      </div>
-
-      <div class="fields">
-        <label class="field"><span>Votre nom</span><input type="text" id="nom" autocomplete="name" placeholder="Sabrina Dos Santos"></label>
-        <label class="field"><span>Date</span><input type="date" id="date"></label>
       </div>
 
       <p class="hero-note">Sauvegarde automatique. Vous pouvez fermer la page et revenir plus tard.</p>
     </div>
     <div class="hero-side" aria-hidden="true">
       <div class="ticket">
-        <span class="tk-n">10</span>
+        <span class="tk-n">9</span>
         <span class="tk-l">textes</span>
-        <span class="tk-n">6</span>
-        <span class="tk-l">critères</span>
-        <span class="tk-n">20</span>
+        <span class="tk-n">1</span>
+        <span class="tk-l">note par texte</span>
+        <span class="tk-n">10</span>
         <span class="tk-l">minutes</span>
       </div>
     </div>
@@ -81,54 +71,36 @@
     <div class="rail-in" id="dots"></div>
   </nav>
 
-  <section id="cartes" class="cards" aria-label="Les dix textes à noter"></section>
+  <section id="cartes" class="cards" aria-label="Les neuf textes à noter"></section>
 
   <section id="synthese" class="synth">
     <div class="synth-head">
-      <p class="eyebrow dark">Synthèse</p>
-      <h2>Vos réponses, en un seul bloc.</h2>
-      <p class="lede-d">Le tableau se remplit au fil de vos notes. Les boutons en bas produisent un récapitulatif à copier ou à télécharger.</p>
+      <p class="eyebrow dark">Pour finir</p>
+      <h2>Deux questions, et c'est terminé.</h2>
+      <p class="lede-d">Moyenne actuelle : <b id="moy">–</b></p>
     </div>
 
-    <div class="synth-grid">
-      <div class="panel table-panel">
-        <table class="recap" id="recap">
-          <thead><tr><th>Texte</th><th class="c">Note</th><th class="c">Verdict</th><th class="c">Voir</th></tr></thead>
-          <tbody id="recap-body"></tbody>
-        </table>
-        <div class="recap-foot">
-          <div><span class="k">Moyenne générale</span><span class="v" id="moy">–</span></div>
-          <div><span class="k">À garder</span><span class="v" id="cnt-keep">0</span></div>
-          <div><span class="k">À retravailler</span><span class="v" id="cnt-redo">0</span></div>
-        </div>
-      </div>
-
+    <div class="synth-grid" style="grid-template-columns:minmax(0,640px)">
       <div class="panel q-panel">
-        <label class="q"><span>1. Quel texte me ressemble le plus, et pourquoi ?</span><textarea rows="3" data-q="q1"></textarea></label>
-        <label class="q"><span>2. Quelle phrase ne sortirait jamais de ma bouche ?</span><textarea rows="3" data-q="q2"></textarea></label>
-        <label class="q"><span>3. Quel mot ou quelle tournure m'agace, même quand il est bien utilisé ?</span><textarea rows="3" data-q="q3"></textarea></label>
-        <label class="q"><span>4. Un exemple, un chantier ou une anecdote que je pourrais ajouter ?</span><textarea rows="3" data-q="q4"></textarea></label>
-        <label class="q libre"><span>Autre chose, une phrase que je garde telle quelle, une idée de post ?</span><textarea rows="5" data-q="libre"></textarea></label>
+        <label class="q"><span>1. Quelle phrase ne sortirait jamais de ma bouche ?</span><textarea rows="3" data-q="q1"></textarea></label>
+        <label class="q"><span>2. Un exemple, un chantier ou une anecdote que je pourrais ajouter ?</span><textarea rows="3" data-q="q2"></textarea></label>
       </div>
     </div>
 
     <div class="actions">
-      <button type="button" class="btn primary" id="btnCopy">Copier le récapitulatif</button>
+      <button type="button" class="btn primary" id="btnCopy">Copier mes réponses</button>
       <button type="button" class="btn" id="btnTxt">Télécharger en .txt</button>
-      <button type="button" class="btn" id="btnJson">Sauvegarder mes réponses (.json)</button>
-      <button type="button" class="btn danger" id="btnReset">Réinitialiser</button>
       <span class="save" id="saveState">Sauvegardé</span>
     </div>
-    <p class="privacy">Aucune donnée ne part sur un serveur. Tout reste dans ce navigateur, sur cet appareil.</p>
+    <p class="privacy">Aucune donnée ne part sur un serveur. Tout reste dans ce navigateur.</p>
   </section>
 
   <footer class="foot">
-    <p>Questionnaire bâti sur la fiche auteur de Sabrina Dos Santos. Les textes complets figurent dans la fiche, partie 5.</p>
-    <p class="foot-m">Version web, à remplir à l'écran ou à imprimer.</p>
+    <p>Questionnaire bâti sur la fiche auteur de Sabrina Dos Santos, version 2.</p>
   </footer>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
